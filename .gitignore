@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.eggs/
+dist/
+build/
+*.jar
+.venv/
+venv/
+.idea/
+.vscode/
+*.log
+spark-warehouse/
+metastore_db/
+derby.log
