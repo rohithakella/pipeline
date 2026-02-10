@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "pipeline"
+version = "0.1.0"
+description = "FAANG-style Spark data pipeline"
+requires-python = ">=3.9"
+dependencies = [
+    "pyspark>=3.5.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+
+[project.scripts]
+pipeline = "app.entrypoint:main"
+
+[tool.setuptools.packages.find]
+where = ["src/main/python"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src/main/python"]
