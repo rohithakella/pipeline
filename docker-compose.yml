@@ -1,0 +1,8 @@
+services:
+  spark-job:
+    build: .
+    container_name: spark-pipeline
+    ports:
+      - "4040:4040"
+    volumes:
+      - ./resources:/opt/pipeline/resources

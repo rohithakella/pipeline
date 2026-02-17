@@ -28,6 +28,28 @@ pipeline --job sample_job --env dev
 pytest tests/ -v
 ```
 
+## Docker Usage
+
+No local Java or Spark installation needed — just Docker.
+
+### Build
+
+```bash
+docker compose build
+```
+
+### Run a job
+
+```bash
+docker compose run spark-job --job sample_job --env dev
+```
+
+### Run with custom arguments
+
+```bash
+docker compose run spark-job --job my_job --env prod
+```
+
 ## Project Structure
 
 ```
