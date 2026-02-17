@@ -5,4 +5,5 @@ services:
     ports:
       - "4040:4040"
     volumes:
+      - ./src/main/python:/opt/pipeline/src/main/python
       - ./resources:/opt/pipeline/resources
