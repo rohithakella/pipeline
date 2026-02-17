@@ -1,6 +1,6 @@
 # Pipeline
 
-FAANG-style Spark data pipeline.
+Spark data pipeline.
 
 ## Prerequisites
 
@@ -10,46 +10,22 @@ FAANG-style Spark data pipeline.
 ## Setup
 
 ```bash
-# Activate the virtual environment
-source .venv/bin/activate        # Linux/WSL
-# or
-.venv\Scripts\activate           # Windows
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Or install as an editable package (includes all dependencies from pyproject.toml)
 pip install -e .          # core dependencies
 pip install -e ".[dev]"   # core + dev dependencies (pytest)
 ```
 
 ## Usage
 
-### Run the pipeline
+### Run a job
 
 ```bash
-# Via Makefile (Linux/WSL)
-make run JOB=sample_job ENV=dev
-
-# Or directly
-cd src/main/python && python -m app.entrypoint --job sample_job --env dev
-
+pipeline --job sample_job --env dev
 ```
 
 ### Run tests
 
 ```bash
-# Via Makefile (Linux/WSL)
-make test
-
-# Or directly
 pytest tests/ -v
-```
-
-### Clean up
-
-```bash
-make clean
 ```
 
 ## Project Structure
@@ -57,21 +33,33 @@ make clean
 ```
 pipeline/
 ├── src/main/python/
-│   ├── app/              # Application entry point and Spark session
-│   ├── jobs/             # Job definitions
-│   ├── config/           # Configuration modules
-│   ├── schemas/          # Data schemas
-│   ├── transformations/  # Transformation logic
-│   └── utils/            # Utility functions
+│   └── app/
+│       ├── __init__.py        # Main entry point (CLI, job dispatch, logging)
+│       └── spark_session.py   # Spark session factory
 ├── tests/
-│   ├── unit/             # Unit tests
-│   └── integration/      # Integration tests
+│   ├── unit/
+│   └── integration/
 ├── resources/
-│   ├── dev/              # Dev environment config
-│   └── prod/             # Prod environment config
-├── Makefile
-├── pyproject.toml
-└── requirements.txt
+│   ├── dev/config.yaml
+│   └── prod/config.yaml
+└── pyproject.toml
 ```
 
-> **Note:** The Makefile uses Linux commands, so it works best in WSL/Ubuntu. On Windows CMD/PowerShell, use the direct `python` and `pytest` commands instead.
+## Adding a new job
+
+Create a module under `jobs/` with a `run(spark)` function:
+
+```python
+# src/main/python/jobs/my_job.py
+from pyspark.sql import SparkSession
+
+def run(spark: SparkSession):
+    # your logic here
+    pass
+```
+
+Then run it:
+
+```bash
+pipeline --job my_job --env dev
+```
